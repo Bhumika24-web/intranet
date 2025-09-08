@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .employee-card {
+      transition: all 0.3s ease;
+    }
+    .employee-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .category-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 1rem;
+    }
+    .department-color-it {
+      border-top: 4px solid #3b82f6;
+    }
+    .department-color-thirdparty {
+      border-top: 4px solid #10b981;
+    }
+    .photo-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #e5e7eb;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-green-500 to-green-600 text-white p-4 shadow-md flex justify-between items-center">
+    <div>
+      <h1 class="text-2xl font-bold">Employee Directory</h1>
+      <p class="text-sm text-green-100">Find and manage company personnel</p>
+    </div>
+    <a href="intranet1.html" class="bg-white text-green-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-50 flex items-center">
+      <i class="fas fa-arrow-left mr-2"></i> Back to Intranet
+    </a>
+  </header>
+
+  <main class="p-6 max-w-7xl mx-auto">
+
+    <!-- Stats Section -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white p-4 rounded-lg shadow flex items-center">
+        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+          <i class="fas fa-users text-blue-600 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-2xl font-bold" id="totalEmployees">0</p>
+          <p class="text-gray-600 text-sm">Total Employees</p>
+        </div>
+      </div>
+      
+      <div class="bg-white p-4 rounded-lg shadow flex items-center">
+        <div class="bg-blue-100 p-3 rounded-lg mr-4">
+          <i class="fas fa-laptop-code text-blue-600 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-2xl font-bold" id="itEmployeesCount">0</p>
+          <p class="text-gray-600 text-sm">IT Employees</p>
+        </div>
+      </div>
+      
+      <div class="bg-white p-4 rounded-lg shadow flex items-center">
+        <div class="bg-green-100 p-3 rounded-lg mr-4">
+          <i class="fas fa-handshake text-green-600 text-xl"></i>
+        </div>
+        <div>
+          <p class="text-2xl font-bold" id="thirdPartyCount">0</p>
+          <p class="text-gray-600 text-sm">3rd Party Employees</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Employee Form -->
+    <section class="bg-white p-6 rounded-lg shadow mb-8">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-semibold flex items-center">
+          <i class="fas fa-user-plus mr-2 text-blue-600"></i> Add New Employee
+        </h2>
+        <button id="toggleForm" class="text-blue-600 text-sm flex items-center">
+          <i class="fas fa-chevron-up mr-1"></i> Collapse Form
+        </button>
+      </div>
+      
+      <form id="employeeForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 transition-all duration-300">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+          <input type="text" id="name" placeholder="e.g., John Smith" required 
+                 class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Job Role</label>
+          <input type="text" id="role" placeholder="e.g., Software Developer" required 
+                 class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+          <input type="email" id="email" placeholder="e.g., john.smith@company.com" required 
+                 class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+          <select id="department" class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+            <option value="">Select Department</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+            <option value="HR">Human Resources</option>
+            <option value="Finance">Finance</option>
+            <option value="Operations">Operations</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Employee Type</label>
+          <select id="category" required class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+            <option value="">Select Category</option>
+            <option value="it">IT Employee</option>
+            <option value="thirdparty">3rd Party Employee</option>
+          </select>
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Phone Extension</label>
+          <input type="text" id="phone" placeholder="e.g., x1234" 
+                 class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-gray-700 mb-1">Photo</label>
+          <input type="file" id="photo" accept="image/*" 
+                 class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-500">
+        </div>
+
+        <div class="md:col-span-2 flex justify-end space-x-3 pt-2">
+          <button type="reset" class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">
+            <i class="fas fa-times mr-1"></i> Clear
+          </button>
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 flex items-center">
+            <i class="fas fa-plus-circle mr-1"></i> Add Employee
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search and Filters -->
+    <div class="bg-white p-4 rounded-lg shadow mb-6">
+      <div class="flex flex-col md:flex-row md:items-center gap-4">
+        <div class="flex-1 relative">
+          <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+          <input type="text" id="searchBox" placeholder="Search employees by name, role, or department..." 
+                 class="w-full pl-10 pr-4 py-2 rounded-lg border focus:ring-2 focus:ring-blue-500">
+        </div>
+        
+        <div class="flex space-x-2">
+          <select id="filterDepartment" class="border p-2 rounded focus:ring-2 focus:ring-blue-500">
+            <option value="">All Departments</option>
+            <option value="Engineering">Engineering</option>
+            <option value="Marketing">Marketing</option>
+            <option value="Sales">Sales</option>
+            <option value="HR">Human Resources</option>
+            <option value="Finance">Finance</option>
+            <option value="Operations">Operations</option>
+          </select>
+          
+          <select id="filterCategory" class="border p-2 rounded focus:ring-2 focus:ring-blue-500">
+            <option value="">All Types</option>
+            <option value="it">IT Employees</option>
+            <option value="thirdparty">3rd Party</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- IT Employees -->
+    <section class="mb-8">
+      <h2 class="text-2xl font-semibold mb-4 flex items-center">
+        <i class="fas fa-laptop-code mr-2 text-blue-600"></i> IT Employees
+        <span class="bg-blue-100 text-blue-800 text-sm font-medium ml-2 px-2.5 py-0.5 rounded-full" id="itCountBadge">0</span>
+      </h2>
+      
+      <div id="itEmployees" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Employee cards will be inserted here -->
+        <div class="bg-gray-100 p-8 rounded-lg text-center">
+          <i class="fas fa-users text-gray-400 text-4xl mb-3"></i>
+          <p class="text-gray-500">No IT employees found</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3rd Party Employees -->
+    <section>
+      <h2 class="text-2xl font-semibold mb-4 flex items-center">
+        <i class="fas fa-handshake mr-2 text-green-600"></i> 3rd Party Employees
+        <span class="bg-green-100 text-green-800 text-sm font-medium ml-2 px-2.5 py-0.5 rounded-full" id="thirdPartyCountBadge">0</span>
+      </h2>
+      
+      <div id="thirdPartyEmployees" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Employee cards will be inserted here -->
+        <div class="bg-gray-100 p-8 rounded-lg text-center">
+          <i class="fas fa-users text-gray-400 text-4xl mb-3"></i>
+          <p class="text-gray-500">No 3rd party employees found</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg transform translate-y-20 opacity-0 transition-all duration-300">
+    <i class="fas fa-check-circle mr-2"></i>
+    <span id="toastMessage">Employee added successfully!</span>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="deleteModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+    <div class="bg-white p-6 rounded-lg shadow-xl max-w-md w-full mx-4">
+      <h3 class="text-xl font-semibold mb-4">Confirm Deletion</h3>
+      <p class="text-gray-600 mb-6">Are you sure you want to delete <span id="deleteEmployeeName" class="font-semibold"></span> from the directory? This action cannot be undone.</p>
+      <div class="flex justify-end space-x-3">
+        <button id="cancelDelete" class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">Cancel</button>
+        <button id="confirmDelete" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Delete Employee</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-gray-800 text-white p-4 text-center text-sm mt-8">
+    <p>© 2023 Company Intranet. Employee Directory v2.1 | <span id="employeeCount">0</span> employees in database</p>
+  </footer>
+
+  <script>
+    // Load employees from localStorage
+    let employees = JSON.parse(localStorage.getItem("employees")) || [];
+    let employeeToDelete = null;
+
+    // Function to update statistics
+    function updateStats() {
+      const total = employees.length;
+      const itCount = employees.filter(emp => emp.category === "it").length;
+      const thirdPartyCount = employees.filter(emp => emp.category === "thirdparty").length;
+      
+      document.getElementById('totalEmployees').textContent = total;
+      document.getElementById('itEmployeesCount').textContent = itCount;
+      document.getElementById('thirdPartyCount').textContent = thirdPartyCount;
+      document.getElementById('itCountBadge').textContent = itCount;
+      document.getElementById('thirdPartyCountBadge').textContent = thirdPartyCount;
+      document.getElementById('employeeCount').textContent = total;
+    }
+
+    // Function to render employees
+    function renderEmployees(filter = "", departmentFilter = "", categoryFilter = "") {
+      const itContainer = document.getElementById("itEmployees");
+      const thirdContainer = document.getElementById("thirdPartyEmployees");
+      itContainer.innerHTML = "";
+      thirdContainer.innerHTML = "";
+
+      // Check if we have any employees to show
+      const filteredEmployees = employees.filter(emp => {
+        const matchesSearch = emp.name.toLowerCase().includes(filter.toLowerCase()) || 
+                             emp.role.toLowerCase().includes(filter.toLowerCase()) ||
+                             (emp.department && emp.department.toLowerCase().includes(filter.toLowerCase()));
+        
+        const matchesDepartment = !departmentFilter || emp.department === departmentFilter;
+        const matchesCategory = !categoryFilter || emp.category === categoryFilter;
+        
+        return matchesSearch && matchesDepartment && matchesCategory;
+      });
+
+      if (filteredEmployees.length === 0) {
+        if (itContainer.children.length === 0) {
+          itContainer.innerHTML = `
+            <div class="md:col-span-2 lg:col-span-3 bg-gray-100 p-8 rounded-lg text-center">
+              <i class="fas fa-search text-gray-400 text-4xl mb-3"></i>
+              <p class="text-gray-500">No employees found matching your criteria</p>
+              <button id="clearFilters" class="mt-3 text-blue-600 text-sm">Clear all filters</button>
+            </div>
+          `;
+          document.getElementById('clearFilters').addEventListener('click', () => {
+            document.getElementById('searchBox').value = '';
+            document.getElementById('filterDepartment').value = '';
+            document.getElementById('filterCategory').value = '';
+            renderEmployees();
+          });
+        }
+        return;
+      }
+
+      filteredEmployees.forEach((emp, index) => {
+        const card = document.createElement("div");
+        card.className = `employee-card bg-white p-4 rounded-lg shadow department-color-${emp.category}`;
+        
+        card.innerHTML = `
+          <div class="flex flex-col items-center">
+            <div class="h-24 w-24 rounded-full overflow-hidden mb-3 border-2 ${emp.category === 'it' ? 'border-blue-200' : 'border-green-200'}">
+              ${emp.photo ? 
+                `<img src="${emp.photo}" alt="Employee Photo" class="h-full w-full object-cover">` : 
+                `<div class="h-full w-full photo-placeholder rounded-full"><i class="fas fa-user text-3xl"></i></div>`
+              }
+            </div>
+            <h3 class="text-lg font-semibold text-center">${emp.name}</h3>
+            <p class="text-gray-600 text-center">${emp.role}</p>
+            ${emp.department ? `<p class="text-gray-500 text-center text-sm">${emp.department}</p>` : ''}
+            <p class="text-blue-600 text-center text-sm mt-1">${emp.email}</p>
+            ${emp.phone ? `<p class="text-gray-500 text-center text-sm">Ext: ${emp.phone}</p>` : ''}
+            
+            <div class="mt-3 flex space-x-2">
+              <span class="category-tag ${emp.category === 'it' ? 'bg-blue-100 text-blue-800' : 'bg-green-100 text-green-800'}">
+                ${emp.category === 'it' ? 'IT Employee' : '3rd Party'}
+              </span>
+            </div>
+            
+            <button onclick="promptDelete(${index})" class="mt-4 bg-red-100 text-red-600 px-3 py-1 rounded text-sm hover:bg-red-200 flex items-center">
+              <i class="fas fa-trash-alt mr-1 text-xs"></i> Remove
+            </button>
+          </div>
+        `;
+
+        if (emp.category === "it") {
+          itContainer.appendChild(card);
+        } else {
+          thirdContainer.appendChild(card);
+        }
+      });
+    }
+
+    // Prompt delete confirmation
+    function promptDelete(index) {
+      employeeToDelete = index;
+      document.getElementById('deleteEmployeeName').textContent = employees[index].name;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    // Delete employee function
+    function deleteEmployee() {
+      if (employeeToDelete !== null) {
+        employees.splice(employeeToDelete, 1);
+        localStorage.setItem("employees", JSON.stringify(employees));
+        renderEmployees();
+        updateStats();
+        showToast('Employee deleted successfully');
+        employeeToDelete = null;
+      }
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    // Convert uploaded image to Base64
+    function getBase64(file, callback) {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => callback(reader.result);
+      reader.onerror = error => console.error("Error:", error);
+    }
+
+    // Handle form submission
+    document.getElementById("employeeForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const role = document.getElementById("role").value;
+      const email = document.getElementById("email").value;
+      const department = document.getElementById("department").value;
+      const category = document.getElementById("category").value;
+      const phone = document.getElementById("phone").value;
+      const photoFile = document.getElementById("photo").files[0];
+
+      if (photoFile) {
+        getBase64(photoFile, function(base64Image) {
+          saveEmployee(name, role, email, department, category, phone, base64Image);
+        });
+      } else {
+        saveEmployee(name, role, email, department, category, phone, "");
+      }
+    });
+
+    function saveEmployee(name, role, email, department, category, phone, photo) {
+      const newEmployee = { name, role, email, department, category, phone, photo };
+      employees.push(newEmployee);
+      localStorage.setItem("employees", JSON.stringify(employees));
+      renderEmployees();
+      updateStats();
+      document.getElementById("employeeForm").reset();
+      showToast('Employee added successfully!');
+    }
+
+    // Show toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toastMessage');
+      
+      toastMessage.textContent = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    // Search functionality
+    document.getElementById("searchBox").addEventListener("input", function() {
+      const departmentFilter = document.getElementById('filterDepartment').value;
+      const categoryFilter = document.getElementById('filterCategory').value;
+      renderEmployees(this.value, departmentFilter, categoryFilter);
+    });
+
+    // Filter functionality
+    document.getElementById("filterDepartment").addEventListener("change", function() {
+      const searchValue = document.getElementById('searchBox').value;
+      const categoryFilter = document.getElementById('filterCategory').value;
+      renderEmployees(searchValue, this.value, categoryFilter);
+    });
+
+    document.getElementById("filterCategory").addEventListener("change", function() {
+      const searchValue = document.getElementById('searchBox').value;
+      const departmentFilter = document.getElementById('filterDepartment').value;
+      renderEmployees(searchValue, departmentFilter, this.value);
+    });
+
+    // Toggle form visibility
+    document.getElementById("toggleForm").addEventListener("click", function() {
+      const form = document.getElementById("employeeForm");
+      const toggleButton = document.getElementById("toggleForm");
+      
+      if (form.classList.contains('hidden')) {
+        form.classList.remove('hidden');
+        toggleButton.innerHTML = '<i class="fas fa-chevron-up mr-1"></i> Collapse Form';
+      } else {
+        form.classList.add('hidden');
+        toggleButton.innerHTML = '<i class="fas fa-chevron-down mr-1"></i> Expand Form';
+      }
+    });
+
+    // Delete modal handlers
+    document.getElementById("cancelDelete").addEventListener("click", function() {
+      document.getElementById('deleteModal').classList.add('hidden');
+    });
+
+    document.getElementById("confirmDelete").addEventListener("click", deleteEmployee);
+
+    // Initial render and stats update
+    renderEmployees();
+    updateStats();
+  </script>
+
+</body>
+</html>

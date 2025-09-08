@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT Announcements — Intranet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <style>
+    :root { color-scheme: light dark; }
+    html,body{font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'}
+    .line-clamp-3{
+      display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden
+    }
+    .shadow-soft{box-shadow: 0 10px 30px rgba(0,0,0,.07)}
+    .glass{backdrop-filter:saturate(180%) blur(10px); background:rgba(255,255,255,.7)}
+    .dark .glass{background:rgba(17,24,39,.6)}
+    .tab-active { border-bottom: 3px solid #10B981; font-weight: 600; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+  <!-- Header -->
+  <header class="bg-green-500 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-bullhorn text-2xl"></i>
+        <h1 class="text-2xl sm:text-3xl font-semibold">IT Announcements</h1>
+        <span id="envBadge" class="ml-2 text-xs bg-white/20 px-2 py-1 rounded-full hidden">Environment</span>
+      </div>
+      <nav class="flex items-center gap-4 text-sm">
+        <a href="intranet1.html" class="hover:underline hidden sm:inline">Home</a>
+        <button id="toggleTheme" class="ml-2 bg-white/20 hover:bg-white/30 text-white px-3 py-1.5 rounded-lg">
+          <i class="fa-solid fa-moon"></i> <span class="ml-1 hidden sm:inline">Theme</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Content Tabs -->
+    <div class="flex border-b border-gray-200 dark:border-gray-700 mb-6">
+      <button id="announcementsTab" class="tab-active px-4 py-2 text-lg font-medium">Announcements</button>
+      <button id="eventsTab" class="px-4 py-2 text-lg font-medium">Upcoming Events</button>
+    </div>
+
+    <!-- Announcements Section -->
+    <section id="announcementsSection">
+      <!-- Toolbar -->
+      <section class="glass shadow-soft rounded-2xl p-4 sm:p-5 mb-5 border border-gray-200/60 dark:border-gray-800">
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+          <div class="flex-1">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+              <input id="searchInput" type="search" placeholder="Search announcements, keywords or tags…"
+                     class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <select id="categoryFilter" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option value="">All Categories</option>
+              <option>Maintenance</option>
+              <option>Security Alert</option>
+              <option>Policy</option>
+              <option>Downtime</option>
+              <option>Event</option>
+              <option>General</option>
+            </select>
+
+            <select id="statusFilter" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option value="">All Status</option>
+              <option value="unread">Unread</option>
+              <option value="read">Read</option>
+              <option value="pinned">Pinned</option>
+            </select>
+
+            <select id="sortSelect" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="pinned">Pinned first</option>
+            </select>
+
+            <button id="addBtn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl">
+              <i class="fa-solid fa-plus mr-2"></i> New
+            </button>
+            <button id="exportBtn" class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 px-4 py-2 rounded-xl">
+              <i class="fa-regular fa-file-lines mr-2"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-3">
+            <div class="text-xs text-gray-500">Total</div>
+            <div id="statTotal" class="text-xl font-semibold">0</div>
+          </div>
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-3">
+            <div class="text-xs text-gray-500">Unread</div>
+            <div id="statUnread" class="text-xl font-semibold">0</div>
+          </div>
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-3">
+            <div class="text-xs text-gray-500">Pinned</div>
+            <div id="statPinned" class="text-xl font-semibold">0</div>
+          </div>
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-3">
+            <div class="text-xs text-gray-500">This Month</div>
+            <div id="statMonth" class="text-xl font-semibold">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- List -->
+      <section id="list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+      <!-- Empty State -->
+      <section id="emptyState" class="hidden">
+        <div class="text-center py-16 border-2 border-dashed rounded-2xl border-gray-300 dark:border-gray-700">
+          <i class="fa-regular fa-bell text-5xl text-gray-400"></i>
+          <h3 class="mt-4 text-xl font-semibold">No announcements match your filters</h3>
+          <p class="text-gray-500">Try clearing filters or posting a new announcement.</p>
+        </div>
+      </section>
+
+      <!-- Pagination -->
+      <div id="pager" class="flex items-center justify-center gap-2 mt-6"></div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="eventsSection" class="hidden">
+      <!-- Events Toolbar -->
+      <section class="glass shadow-soft rounded-2xl p-4 sm:p-5 mb-5 border border-gray-200/60 dark:border-gray-800">
+        <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+          <div class="flex-1">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+              <input id="eventsSearchInput" type="search" placeholder="Search events…"
+                     class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <select id="eventsStatusFilter" class="px-3 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option value="">All Events</option>
+              <option value="upcoming">Upcoming</option>
+              <option value="past">Past Events</option>
+            </select>
+
+            <button id="addEventBtn" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl">
+              <i class="fa-solid fa-plus mr-2"></i> New Event
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Events List -->
+      <section id="eventsList" class="grid gap-4"></section>
+
+      <!-- Events Empty State -->
+      <section id="eventsEmptyState" class="hidden">
+        <div class="text-center py-16 border-2 border-dashed rounded-2xl border-gray-300 dark:border-gray-700">
+          <i class="fa-regular fa-calendar text-5xl text-gray-400"></i>
+          <h3 class="mt-4 text-xl font-semibold">No events scheduled</h3>
+          <p class="text-gray-500">Create a new event to get started.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- Add/Edit Announcement Modal -->
+  <div id="modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4 z-50">
+    <div class="w-full max-w-2xl bg-white dark:bg-gray-900 rounded-2xl shadow-soft">
+      <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-semibold">New Announcement</h3>
+        <button id="closeModal" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="form" class="p-5 grid gap-4">
+        <input type="hidden" id="editId">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Title</label>
+            <input id="title" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Category</label>
+            <select id="category" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option>Maintenance</option>
+              <option>Security Alert</option>
+              <option>Policy</option>
+              <option>Downtime</option>
+              <option>Event</option>
+              <option>General</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600 dark:text-gray-300">Message</label>
+          <textarea id="message" required rows="4" class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Tags (comma-separated)</label>
+            <input id="tags" placeholder="vpn, email, o365" class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Attachment URL (optional)</label>
+            <input id="attachment" placeholder="https://…/patch-notes.pdf" class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <label class="inline-flex items-center gap-2">
+            <input id="pin" type="checkbox" class="w-4 h-4">
+            <span>Pin to top</span>
+          </label>
+          <div class="flex gap-2">
+            <button type="button" id="cancelModal" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-green-500 hover:bg-green-600 text-white">Save</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add/Edit Event Modal -->
+  <div id="eventModal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4 z-50">
+    <div class="w-full max-w-2xl bg-white dark:bg-gray-900 rounded-2xl shadow-soft">
+      <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
+        <h3 id="eventModalTitle" class="text-lg font-semibold">New Event</h3>
+        <button id="closeEventModal" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="eventForm" class="p-5 grid gap-4">
+        <input type="hidden" id="eventEditId">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Event Title</label>
+            <input id="eventTitle" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Category</label>
+            <select id="eventCategory" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <option>Training</option>
+              <option>Meeting</option>
+              <option>Workshop</option>
+              <option>Webinar</option>
+              <option>Conference</option>
+              <option>Social</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Start Date & Time</label>
+            <input id="eventStart" type="datetime-local" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">End Date & Time</label>
+            <input id="eventEnd" type="datetime-local" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600 dark:text-gray-300">Description</label>
+          <textarea id="eventDescription" required rows="4" class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800"></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Location</label>
+            <input id="eventLocation" placeholder="Conference Room A or Teams Link" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+          <div>
+            <label class="text-sm text-gray-600 dark:text-gray-300">Organizer</label>
+            <input id="eventOrganizer" required class="mt-1 w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <div></div>
+          <div class="flex gap-2">
+            <button type="button" id="cancelEventModal" class="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700">Cancel</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-green-500 hover:bg-green-600 text-white">Save Event</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- Utilities
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const STORAGE_KEY = 'it_announcements_v2';
+    const EVENTS_STORAGE_KEY = 'it_events_v1';
+    const PREF_KEY = 'it_annc_prefs_v2';
+
+    const fmtDate = (d) => {
+      const date = new Date(d);
+      // dd-mm-yyyy hh:mm (IST-style)
+      return date.toLocaleString('en-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    };
+
+    const formatEventDate = (d) => {
+      const date = new Date(d);
+      return date.toLocaleString('en-IN', { 
+        weekday: 'short',
+        day:'2-digit', 
+        month:'short', 
+        year:'numeric', 
+        hour:'2-digit', 
+        minute:'2-digit' 
+      });
+    };
+
+    const uid = () => Math.random().toString(36).slice(2,9);
+
+    // --- State
+    let state = {
+      items: [],
+      events: [],
+      page: 1,
+      perPage: 9,
+      search: '',
+      category: '',
+      status: '',
+      sort: 'newest',
+      eventsSearch: '',
+      eventsStatus: '',
+      currentTab: 'announcements'
+    };
+
+    const saveState = () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.items));
+      localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(state.events));
+    };
+    
+    const loadState = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state.items = JSON.parse(raw);
+        else seedDemo();
+      } catch { seedDemo(); }
+      
+      try {
+        const eventsRaw = localStorage.getItem(EVENTS_STORAGE_KEY);
+        if (eventsRaw) state.events = JSON.parse(eventsRaw);
+        else seedDemoEvents();
+      } catch { seedDemoEvents(); }
+    };
+
+    const savePrefs = () => {
+      localStorage.setItem(PREF_KEY, JSON.stringify({
+        page: state.page, 
+        search: state.search, 
+        category: state.category,
+        status: state.status, 
+        sort: state.sort, 
+        eventsSearch: state.eventsSearch,
+        eventsStatus: state.eventsStatus,
+        currentTab: state.currentTab,
+        theme: document.documentElement.classList.contains('dark') ? 'dark':'light'
+      }));
+    };
+    
+    const loadPrefs = () => {
+      try {
+        const raw = localStorage.getItem(PREF_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        Object.assign(state, { 
+          page: p.page||1, 
+          search: p.search||'', 
+          category: p.category||'', 
+          status: p.status||'', 
+          sort: p.sort||'newest',
+          eventsSearch: p.eventsSearch||'',
+          eventsStatus: p.eventsStatus||'',
+          currentTab: p.currentTab||'announcements'
+        });
+        if (p.theme === 'dark') document.documentElement.classList.add('dark');
+      } catch {}
+    };
+
+    // --- Demo data
+    function seedDemo(){
+      const now = Date.now();
+      state.items = [
+        {
+          id: uid(), title: 'Planned Email Maintenance', category:'Maintenance',
+          message:'Email servers will undergo planned maintenance on Friday between 19:00–21:00 IST. Expect intermittent access.',
+          tags:['email','maintenance'], date: now - 1000*60*60*24*2, pinned:true, read:false,
+          attachment:''
+        },
+        {
+          id: uid(), title: 'Security Alert: Phishing', category:'Security Alert',
+          message:'Beware of emails asking to re-verify your password. IT never asks for credentials via email. Report suspicious mails using the "Report Phish" button.',
+          tags:['security','phishing'], date: now - 1000*60*60*24*1, pinned:false, read:false,
+          attachment:'https://example.com/phish-guide.pdf'
+        },
+        {
+          id: uid(), title: 'VPN Client Update v5.4', category:'Downtime',
+          message:'New VPN client resolves disconnection issues. Please update before Monday to avoid access problems.',
+          tags:['vpn','update'], date: now - 1000*60*60*6, pinned:false, read:false,
+          attachment:''
+        },
+        {
+          id: uid(), title: 'Policy Update: Password Rotation', category:'Policy',
+          message:'Password rotation is now 120 days. MFA is mandatory for remote access.',
+          tags:['policy','mfa'], date: now - 1000*60*60*48, pinned:false, read:true,
+          attachment:'https://example.com/password-policy.pdf'
+        },
+        {
+          id: uid(), title: 'Tech Talk: GenAI at Work', category:'Event',
+          message:'Join us for a 30-minute session on safe and productive AI usage. Wednesday 3:00 PM @ Auditorium / Teams.',
+          tags:['event','genai'], date: now - 1000*60*60*30, pinned:false, read:false,
+          attachment:''
+        }
+      ];
+      saveState();
+    }
+
+    function seedDemoEvents() {
+      const now = Date.now();
+      const oneDay = 1000 * 60 * 60 * 24;
+      state.events = [
+        {
+          id: uid(), 
+          title: 'Quarterly IT All-Hands Meeting', 
+          category: 'Meeting',
+          description: 'Review of Q2 achievements and planning for Q3. All IT staff required to attend.',
+          start: now + oneDay * 2 + 1000 * 60 * 60 * 10, // 2 days from now at 10:00
+          end: now + oneDay * 2 + 1000 * 60 * 60 * 12,   // 2 days from now at 12:00
+          location: 'Main Conference Room / Teams',
+          organizer: 'IT Leadership'
+        },
+        {
+          id: uid(), 
+          title: 'Cybersecurity Awareness Training', 
+          category: 'Training',
+          description: 'Mandatory training for all employees on identifying and preventing security threats.',
+          start: now + oneDay * 5 + 1000 * 60 * 60 * 14, // 5 days from now at 14:00
+          end: now + oneDay * 5 + 1000 * 60 * 60 * 16,   // 5 days from now at 16:00
+          location: 'Training Room B',
+          organizer: 'Security Team'
+        },
+        {
+          id: uid(), 
+          title: 'New HR System Training', 
+          category: 'Workshop',
+          description: 'Hands-on training session for the new HR management system launching next month.',
+          start: now + oneDay * 7 + 1000 * 60 * 60 * 9,  // 7 days from now at 9:00
+          end: now + oneDay * 7 + 1000 * 60 * 60 * 12,   // 7 days from now at 12:00
+          location: 'Computer Lab 3',
+          organizer: 'HRIS Team'
+        },
+        {
+          id: uid(), 
+          title: 'IT Summer Social', 
+          category: 'Social',
+          description: 'Annual summer gathering for all IT department members and their families.',
+          start: now + oneDay * 14 + 1000 * 60 * 60 * 11, // 14 days from now at 11:00
+          end: now + oneDay * 14 + 1000 * 60 * 60 * 15,   // 14 days from now at 15:00
+          location: 'Company Park',
+          organizer: 'IT Social Committee'
+        }
+      ];
+      saveState();
+    }
+
+    // --- Rendering
+    function render(){
+      if (state.currentTab === 'announcements') {
+        renderAnnouncements();
+      } else {
+        renderEvents();
+      }
+    }
+
+    function renderAnnouncements(){
+      const list = $('#list');
+      const empty = $('#emptyState');
+      const pager = $('#pager');
+
+      // Filter + search
+      let items = [...state.items];
+
+      if (state.search.trim()){
+        const q = state.search.toLowerCase();
+        items = items.filter(i =>
+          i.title.toLowerCase().includes(q) ||
+          i.message.toLowerCase().includes(q) ||
+          i.tags.join(',').toLowerCase().includes(q) ||
+          i.category.toLowerCase().includes(q)
+        );
+      }
+
+      if (state.category) items = items.filter(i => i.category === state.category);
+      if (state.status === 'unread') items = items.filter(i => !i.read);
+      if (state.status === 'read') items = items.filter(i => i.read);
+      if (state.status === 'pinned') items = items.filter(i => i.pinned);
+
+      // Sort
+      items.sort((a,b)=>{
+        if (state.sort === 'oldest') return a.date - b.date;
+        if (state.sort === 'pinned') {
+          if (a.pinned && !b.pinned) return -1;
+          if (!a.pinned && b.pinned) return 1;
+          return b.date - a.date;
+        }
+        return b.date - a.date; // newest
+      });
+
+      // Pagination
+      const total = items.length;
+      const pages = Math.max(1, Math.ceil(total / state.perPage));
+      if (state.page > pages) state.page = pages;
+      const start = (state.page - 1) * state.perPage;
+      const pageItems = items.slice(start, start + state.perPage);
+
+      // Stats
+      $('#statTotal').textContent = state.items.length;
+      $('#statUnread').textContent = state.items.filter(i=>!i.read).length;
+      $('#statPinned').textContent = state.items.filter(i=>i.pinned).length;
+      const thisMonth = new Date().getMonth(), thisYear = new Date().getFullYear();
+      $('#statMonth').textContent = state.items.filter(i=>{
+        const d = new Date(i.date);
+        return d.getMonth() === thisMonth && d.getFullYear() === thisYear;
+      }).length;
+
+      // Render list
+      list.innerHTML = '';
+      pageItems.forEach(item => list.appendChild(renderCard(item)));
+
+      empty.classList.toggle('hidden', pageItems.length !== 0);
+
+      // Render pager
+      pager.innerHTML = '';
+      if (pages > 1){
+        const btn = (label, page, disabled=false, active=false) => {
+          const b = document.createElement('button');
+          b.textContent = label;
+          b.className = `px-3 py-1.5 rounded-lg border text-sm ${active?'bg-green-500 text-white border-green-500':'border-gray-300 dark:border-gray-700'} ${disabled?'opacity-50 cursor-not-allowed':'hover:bg-gray-100 dark:hover:bg-gray-800'}`;
+          if (!disabled){
+            b.addEventListener('click', ()=>{ state.page = page; savePrefs(); render(); });
+          }
+          return b;
+        };
+        pager.appendChild(btn('«', 1, state.page===1));
+        pager.appendChild(btn('‹', Math.max(1, state.page-1), state.page===1));
+        for (let p = 1; p<=pages && p<=7; p++){
+          pager.appendChild(btn(String(p), p, false, p===state.page));
+        }
+        pager.appendChild(btn('›', Math.min(pages, state.page+1), state.page===pages));
+        pager.appendChild(btn('»', pages, state.page===pages));
+      }
+    }
+
+    function renderEvents() {
+      const eventsList = $('#eventsList');
+      const empty = $('#eventsEmptyState');
+      
+      // Filter events
+      let events = [...state.events];
+      
+      if (state.eventsSearch.trim()) {
+        const q = state.eventsSearch.toLowerCase();
+        events = events.filter(e =>
+          e.title.toLowerCase().includes(q) ||
+          e.description.toLowerCase().includes(q) ||
+          e.location.toLowerCase().includes(q) ||
+          e.organizer.toLowerCase().includes(q) ||
+          e.category.toLowerCase().includes(q)
+        );
+      }
+      
+      if (state.eventsStatus === 'upcoming') {
+        events = events.filter(e => new Date(e.start) > new Date());
+      } else if (state.eventsStatus === 'past') {
+        events = events.filter(e => new Date(e.start) < new Date());
+      }
+      
+      // Sort events by start date
+      events.sort((a, b) => new Date(a.start) - new Date(b.start));
+      
+      // Render events
+      eventsList.innerHTML = '';
+      events.forEach(event => eventsList.appendChild(renderEventCard(event)));
+      
+      empty.classList.toggle('hidden', events.length !== 0);
+    }
+
+    function renderCard(item){
+      const card = document.createElement('article');
+      card.className = "rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 p-4 shadow-sm hover:shadow-md transition-shadow";
+      card.innerHTML = `
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-2">
+            ${badgeFor(item.category)}
+            ${item.pinned ? '<span class="text-amber-500" title="Pinned"><i class="fa-solid fa-thumbtack"></i></span>' : ''}
+            ${!item.read ? '<span class="ml-1 text-xs bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300 px-2 py-0.5 rounded-full">Unread</span>' : ''}
+          </div>
+          <div class="text-xs text-gray-500">${fmtDate(item.date)}</div>
+        </div>
+
+        <h3 class="mt-3 text-lg font-semibold">${escapeHtml(item.title)}</h3>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 line-clamp-3">${escapeHtml(item.message)}</p>
+
+        <div class="mt-3 flex flex-wrap gap-2">
+          ${item.tags.map(t=>`<span class="text-xs px-2 py-1 rounded-full bg-gray-100 dark:bg-gray-700">${escapeHtml(t)}</span>`).join('')}
+        </div>
+
+        <div class="mt-4 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            ${item.attachment ? `<a class="text-sm underline hover:no-underline flex items-center gap-1" href="${escapeAttr(item.attachment)}" target="_blank" rel="noopener">
+              <i class="fa-regular fa-paperclip"></i> Attachment
+            </a>` : '<span class="text-xs text-gray-400">No attachment</span>'}
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700" data-action="toggle-read" data-id="${item.id}">
+              ${item.read ? '<i class="fa-regular fa-envelope-open"></i>' : '<i class="fa-regular fa-envelope"></i>'}
+              <span class="ml-1 text-sm">${item.read?'Mark Unread':'Mark Read'}</span>
+            </button>
+            <button class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700" data-action="toggle-pin" data-id="${item.id}">
+              <i class="fa-solid fa-thumbtack"></i><span class="ml-1 text-sm">${item.pinned?'Unpin':'Pin'}</span>
+            </button>
+            <button class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700" data-action="edit" data-id="${item.id}">
+              <i class="fa-regular fa-pen-to-square"></i><span class="ml-1 text-sm">Edit</span>
+            </button>
+            <button class="px-3 py-1.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30" data-action="delete" data-id="${item.id}">
+              <i class="fa-regular fa-trash-can"></i>
+            </button>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+        if (action === 'toggle-read') toggleRead(id);
+        if (action === 'toggle-pin') togglePin(id);
+        if (action === 'edit') openEdit(id);
+        if (action === 'delete') del(id);
+      });
+      return card;
+    }
+
+    function renderEventCard(event) {
+      const now = new Date();
+      const startDate = new Date(event.start);
+      const endDate = new Date(event.end);
+      const isPast = endDate < now;
+      const isUpcoming = startDate > now;
+      const isOngoing = startDate <= now && endDate >= now;
+      
+      const card = document.createElement('article');
+      card.className = "rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-800 p-4 shadow-sm hover:shadow-md transition-shadow";
+      
+      let statusBadge = '';
+      if (isPast) {
+        statusBadge = '<span class="ml-2 text-xs bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200 px-2 py-0.5 rounded-full">Past</span>';
+      } else if (isOngoing) {
+        statusBadge = '<span class="ml-2 text-xs bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300 px-2 py-0.5 rounded-full">Ongoing</span>';
+      } else {
+        statusBadge = '<span class="ml-2 text-xs bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 px-2 py-0.5 rounded-full">Upcoming</span>';
+      }
+      
+      card.innerHTML = `
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-2">
+            ${eventBadgeFor(event.category)}
+            ${statusBadge}
+          </div>
+          <div class="text-xs text-gray-500">${formatEventDate(event.start)}</div>
+        </div>
+
+        <h3 class="mt-3 text-lg font-semibold">${escapeHtml(event.title)}</h3>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-300">${escapeHtml(event.description)}</p>
+
+        <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
+          <div class="flex items-center gap-2">
+            <i class="fa-regular fa-clock text-gray-500"></i>
+            <span>${formatEventDate(event.start)} - ${formatEventDate(event.end)}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-regular fa-location-dot text-gray-500"></i>
+            <span>${escapeHtml(event.location)}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i class="fa-regular fa-user text-gray-500"></i>
+            <span>Organizer: ${escapeHtml(event.organizer)}</span>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-end gap-2">
+          <button class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-700" data-action="edit-event" data-id="${event.id}">
+            <i class="fa-regular fa-pen-to-square"></i><span class="ml-1 text-sm">Edit</span>
+          </button>
+          <button class="px-3 py-1.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30" data-action="delete-event" data-id="${event.id}">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        </div>
+      `;
+      
+      card.addEventListener('click', (e)=>{
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = btn.getAttribute('data-id');
+        const action = btn.getAttribute('data-action');
+        if (action === 'edit-event') openEventEdit(id);
+        if (action === 'delete-event') deleteEvent(id);
+      });
+      
+      return card;
+    }
+
+    function badgeFor(cat){
+      const map = {
+        'Maintenance':'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+        'Security Alert':'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300',
+        'Policy':'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+        'Downtime':'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+        'Event':'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
+        'General':'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-200'
+      };
+      const cls = map[cat] || map['General'];
+      return `<span class="text-xs px-2 py-1 rounded-full ${cls}">${cat}</span>`;
+    }
+
+    function eventBadgeFor(cat){
+      const map = {
+        'Training':'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300',
+        'Meeting':'bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-300',
+        'Workshop':'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300',
+        'Webinar':'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
+        'Conference':'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300',
+        'Social':'bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300'
+      };
+      const cls = map[cat] || map['Meeting'];
+      return `<span class="text-xs px-2 py-1 rounded-full ${cls}">${cat}</span>`;
+    }
+
+    // --- Actions
+    function toggleRead(id){
+      const it = state.items.find(i=>i.id===id);
+      if (!it) return;
+      it.read = !it.read;
+      saveState(); render();
+    }
+    function togglePin(id){
+      const it = state.items.find(i=>i.id===id);
+      if (!it) return;
+      it.pinned = !it.pinned;
+      saveState(); render();
+    }
+    function del(id){
+      if (!confirm('Delete this announcement?')) return;
+      state.items = state.items.filter(i=>i.id!==id);
+      saveState(); render();
+    }
+    function deleteEvent(id){
+      if (!confirm('Delete this event?')) return;
+      state.events = state.events.filter(i=>i.id!==id);
+      saveState(); render();
+    }
+    function openEdit(id){
+      const it = state.items.find(i=>i.id===id);
+      if (!it) return;
+      $('#modalTitle').textContent = 'Edit Announcement';
+      $('#editId').value = it.id;
+      $('#title').value = it.title;
+      $('#category').value = it.category;
+      $('#message').value = it.message;
+      $('#tags').value = it.tags.join(', ');
+      $('#attachment').value = it.attachment || '';
+      $('#pin').checked = !!it.pinned;
+      openModal();
+    }
+    
+    function openEventEdit(id){
+      const event = state.events.find(i=>i.id===id);
+      if (!event) return;
+      $('#eventModalTitle').textContent = 'Edit Event';
+      $('#eventEditId').value = event.id;
+      $('#eventTitle').value = event.title;
+      $('#eventCategory').value = event.category;
+      $('#eventDescription').value = event.description;
+      
+      // Format dates for datetime-local input
+      const startDate = new Date(event.start);
+      const endDate = new Date(event.end);
+      $('#eventStart').value = formatDateTimeLocal(startDate);
+      $('#eventEnd').value = formatDateTimeLocal(endDate);
+      
+      $('#eventLocation').value = event.location;
+      $('#eventOrganizer').value = event.organizer;
+      openEventModal();
+    }
+    
+    function formatDateTimeLocal(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      const hours = String(date.getHours()).padStart(2, '0');
+      const minutes = String(date.getMinutes()).padStart(2, '0');
+      
+      return `${year}-${month}-${day}T${hours}:${minutes}`;
+    }
+
+    // --- Modal
+    const modal = $('#modal');
+    const eventModal = $('#eventModal');
+    
+    function openModal(){ 
+      modal.classList.remove('hidden'); 
+      modal.classList.add('flex'); 
+    }
+    
+    function closeModal(){ 
+      modal.classList.add('hidden'); 
+      modal.classList.remove('flex'); 
+      $('#form').reset(); 
+      $('#editId').value=''; 
+      $('#modalTitle').textContent='New Announcement'; 
+    }
+    
+    function openEventModal(){ 
+      eventModal.classList.remove('hidden'); 
+      eventModal.classList.add('flex'); 
+    }
+    
+    function closeEventModal(){ 
+      eventModal.classList.add('hidden'); 
+      eventModal.classList.remove('flex'); 
+      $('#eventForm').reset(); 
+      $('#eventEditId').value=''; 
+      $('#eventModalTitle').textContent='New Event'; 
+    }
+
+    // --- CSV Export
+    function exportCSV(){
+      const rows = [['Title','Category','Message','Tags','Pinned','Read','Date','Attachment']];
+      state.items.forEach(i=>{
+        rows.push([i.title,i.category,i.message,(i.tags||[]).join(';'),i.pinned?'Yes':'No',i.read?'Read':'Unread', new Date(i.date).toISOString(), i.attachment||'']);
+      });
+      const csv = rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'it_announcements.csv'; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // --- Helpers
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function escapeAttr(s){ return String(s).replace(/"/g,'&quot;'); }
+
+    // --- Tab Switching
+    function switchTab(tabName) {
+      state.currentTab = tabName;
+      
+      // Update UI
+      if (tabName === 'announcements') {
+        $('#announcementsTab').classList.add('tab-active');
+        $('#eventsTab').classList.remove('tab-active');
+        $('#announcementsSection').classList.remove('hidden');
+        $('#eventsSection').classList.add('hidden');
+      } else {
+        $('#announcementsTab').classList.remove('tab-active');
+        $('#eventsTab').classList.add('tab-active');
+        $('#announcementsSection').classList.add('hidden');
+        $('#eventsSection').classList.remove('hidden');
+      }
+      
+      savePrefs();
+      render();
+    }
+
+    // --- Events & init
+    function attachEvents(){
+      // Announcements events
+      $('#searchInput').addEventListener('input', (e)=>{ state.search = e.target.value; state.page = 1; savePrefs(); render(); });
+      $('#categoryFilter').addEventListener('change', (e)=>{ state.category = e.target.value; state.page = 1; savePrefs(); render(); });
+      $('#statusFilter').addEventListener('change', (e)=>{ state.status = e.target.value; state.page = 1; savePrefs(); render(); });
+      $('#sortSelect').addEventListener('change', (e)=>{ state.sort = e.target.value; savePrefs(); render(); });
+      $('#addBtn').addEventListener('click', ()=>openModal());
+      $('#closeModal').addEventListener('click', closeModal);
+      $('#cancelModal').addEventListener('click', closeModal);
+      $('#exportBtn').addEventListener('click', exportCSV);
+
+      // Events events
+      $('#eventsSearchInput').addEventListener('input', (e)=>{ state.eventsSearch = e.target.value; savePrefs(); render(); });
+      $('#eventsStatusFilter').addEventListener('change', (e)=>{ state.eventsStatus = e.target.value; savePrefs(); render(); });
+      $('#addEventBtn').addEventListener('click', ()=>openEventModal());
+      $('#closeEventModal').addEventListener('click', closeEventModal);
+      $('#cancelEventModal').addEventListener('click', closeEventModal);
+      
+      // Tab events
+      $('#announcementsTab').addEventListener('click', () => switchTab('announcements'));
+      $('#eventsTab').addEventListener('click', () => switchTab('events'));
+
+      // Form submissions
+      $('#form').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const id = $('#editId').value || uid();
+        const existing = state.items.find(i=>i.id===id);
+        const data = {
+          id,
+          title: $('#title').value.trim(),
+          category: $('#category').value,
+          message: $('#message').value.trim(),
+          tags: $('#tags').value.split(',').map(x=>x.trim()).filter(Boolean),
+          pinned: $('#pin').checked,
+          read: existing ? existing.read : false,
+          date: existing ? existing.date : Date.now(),
+          attachment: $('#attachment').value.trim()
+        };
+        if (existing){
+          Object.assign(existing, data);
+        } else {
+          state.items.push(data);
+        }
+        saveState(); closeModal(); render();
+      });
+      
+      $('#eventForm').addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const id = $('#eventEditId').value || uid();
+        const existing = state.events.find(i=>i.id===id);
+        
+        // Convert datetime-local values to timestamps
+        const startTimestamp = new Date($('#eventStart').value).getTime();
+        const endTimestamp = new Date($('#eventEnd').value).getTime();
+        
+        const data = {
+          id,
+          title: $('#eventTitle').value.trim(),
+          category: $('#eventCategory').value,
+          description: $('#eventDescription').value.trim(),
+          start: startTimestamp,
+          end: endTimestamp,
+          location: $('#eventLocation').value.trim(),
+          organizer: $('#eventOrganizer').value.trim()
+        };
+        
+        if (existing){
+          Object.assign(existing, data);
+        } else {
+          state.events.push(data);
+        }
+        saveState(); closeEventModal(); render();
+      });
+
+      // Theme toggle
+      $('#toggleTheme').addEventListener('click', ()=>{
+        document.documentElement.classList.toggle('dark');
+        savePrefs();
+      });
+    }
+
+    // Set ENV badge if on dev/stage
+    (function setEnv(){
+      const host = location.hostname.toLowerCase();
+      const badge = $('#envBadge');
+      if (host.includes('localhost')) { badge.textContent='LOCAL'; badge.classList.remove('hidden'); }
+      else if (host.includes('dev') || host.includes('staging') || host.includes('stage')) { badge.textContent='STAGING'; badge.classList.remove('hidden'); }
+    })();
+
+    loadPrefs();
+    loadState();
+    attachEvents();
+    
+    // Initialize with the correct tab
+    switchTab(state.currentTab);
+  </script>
+</body>
+</html>

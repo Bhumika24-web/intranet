@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intranet - IT Documentation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .doc-card {
+      transition: all 0.3s ease;
+    }
+    .doc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    .policy-tag {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+    }
+    .search-highlight {
+      background-color: #ffeb3b;
+      padding: 0.1rem 0;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-green-500 text-white p-4 shadow-md flex justify-between items-center">
+    <div class="flex items-center">
+      <h1 class="text-xl font-semibold">Intranet</h1>
+      <span class="ml-4 text-blue-200 text-sm">v2.1.4</span>
+    </div>
+    <nav>
+      <a href="intranet1.html" class="px-3 py-2 rounded hover:bg-blue-600"><i class="fas fa-home mr-1"></i> Home</a>
+      <a href="intranet1.html" class="px-3 py-2 rounded bg-blue-900"><i class="fas fa-book mr-1"></i> IT Documentation</a>
+      <a href="#" class="px-3 py-2 rounded hover:bg-blue-600"><i class="fas fa-ticket-alt mr-1"></i> Support Tickets</a>
+      <a href="#" class="px-3 py-2 rounded hover:bg-blue-600"><i class="fas fa-user mr-1"></i> My Account</a>
+    </nav>
+  </header>
+
+  <div class="flex">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white shadow-md h-screen p-4 sticky top-0 overflow-y-auto">
+      <div class="mb-6">
+        <h2 class="text-lg font-semibold mb-4">IT Documentation</h2>
+        <div class="text-xs text-gray-500 mb-2">Last updated: Oct 15, 2023</div>
+        <input type="text" placeholder="Search sections..." 
+               class="w-full px-3 py-1 text-sm rounded border focus:ring-2 focus:ring-blue-500">
+      </div>
+      
+      <ul class="space-y-2">
+        <li class="font-medium text-gray-700 mt-4 mb-2 text-sm">CORE POLICIES</li>
+        <li><a href="#policies" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-file-contract mr-2"></i> IT Policies</a></li>
+        <li><a href="#security" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-shield-alt mr-2"></i> Security Protocols</a></li>
+        
+        <li class="font-medium text-gray-700 mt-4 mb-2 text-sm">USER GUIDES</li>
+        <li><a href="#guides" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-book-open mr-2"></i> Software Guides</a></li>
+        <li><a href="#hardware" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-laptop mr-2"></i> Hardware Setup</a></li>
+        
+        <li class="font-medium text-gray-700 mt-4 mb-2 text-sm">SUPPORT</li>
+        <li><a href="#troubleshooting" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-tools mr-2"></i> Troubleshooting</a></li>
+        <li><a href="#faq" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-question-circle mr-2"></i> FAQs</a></li>
+        <li><a href="#contact" class="block px-3 py-2 text-blue-600 hover:bg-blue-50 rounded"><i class="fas fa-headset mr-2"></i> Contact Support</a></li>
+      </ul>
+      
+      <div class="mt-8 p-3 bg-blue-50 rounded-lg">
+        <h3 class="font-medium text-sm mb-2">Emergency Contact</h3>
+        <p class="text-xs text-gray-600">For critical system outages:</p>
+        <p class="text-xs font-semibold">IT Emergency: x7890</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-6 overflow-y-auto">
+
+      <!-- Search -->
+      <div class="mb-6 bg-white p-4 rounded-lg shadow">
+        <div class="flex items-center">
+          <div class="relative flex-1">
+            <input type="text" placeholder="Search documentation..." 
+                   class="w-full px-4 py-2 pl-10 rounded-lg border focus:ring-2 focus:ring-blue-500">
+            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+          </div>
+          <button class="ml-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700">
+            <i class="fas fa-filter mr-1"></i> Filter
+          </button>
+        </div>
+        <div class="mt-2 text-sm text-gray-500">Search through 142 documentation articles</div>
+      </div>
+
+      <!-- IT Policies -->
+      <section id="policies" class="mb-8">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-semibold"><i class="fas fa-file-contract mr-2 text-blue-600"></i> IT Policies</h2>
+          <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Version 3.2</span>
+        </div>
+        <p class="text-gray-600 mb-6">Official IT policies and procedures all employees must adhere to.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="doc-card bg-white p-5 rounded-lg shadow border-l-4 border-blue-500">
+            <h3 class="font-semibold mb-2">Acceptable Use Policy</h3>
+            <p class="text-sm text-gray-600 mb-3">Guidelines for appropriate use of company IT resources.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="policy-tag bg-blue-100 text-blue-800">Required</span>
+              <span class="policy-tag bg-gray-100 text-gray-800">8 pages</span>
+            </div>
+            <button class="mt-3 text-blue-600 text-sm flex items-center">
+              <i class="fas fa-eye mr-1"></i> View Policy
+            </button>
+          </div>
+          
+          <div class="doc-card bg-white p-5 rounded-lg shadow border-l-4 border-green-500">
+            <h3 class="font-semibold mb-2">Password & Security Policy</h3>
+            <p class="text-sm text-gray-600 mb-3">Requirements for creating and maintaining secure credentials.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="policy-tag bg-green-100 text-green-800">Updated</span>
+              <span class="policy-tag bg-gray-100 text-gray-800">5 pages</span>
+            </div>
+            <button class="mt-3 text-blue-600 text-sm flex items-center">
+              <i class="fas fa-eye mr-1"></i> View Policy
+            </button>
+          </div>
+          
+          <div class="doc-card bg-white p-5 rounded-lg shadow border-l-4 border-purple-500">
+            <h3 class="font-semibold mb-2">Data Privacy & Confidentiality</h3>
+            <p class="text-sm text-gray-600 mb-3">Handling of sensitive company and customer information.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="policy-tag bg-purple-100 text-purple-800">GDPR Compliant</span>
+              <span class="policy-tag bg-gray-100 text-gray-800">12 pages</span>
+            </div>
+            <button class="mt-3 text-blue-600 text-sm flex items-center">
+              <i class="fas fa-eye mr-1"></i> View Policy
+            </button>
+          </div>
+          
+          <div class="doc-card bg-white p-5 rounded-lg shadow border-l-4 border-red-500">
+            <h3 class="font-semibold mb-2">Remote Work Security</h3>
+            <p class="text-sm text-gray-600 mb-3">Security requirements for telecommuting employees.</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="policy-tag bg-red-100 text-red-800">Mandatory</span>
+              <span class="policy-tag bg-gray-100 text-gray-800">6 pages</span>
+            </div>
+            <button class="mt-3 text-blue-600 text-sm flex items-center">
+              <i class="fas fa-eye mr-1"></i> View Policy
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security Protocols -->
+      <section id="security" class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4"><i class="fas fa-shield-alt mr-2 text-blue-600"></i> Security Protocols</h2>
+        <p class="text-gray-600 mb-4">Security measures and best practices to protect company assets.</p>
+        
+        <div class="bg-white rounded-lg shadow overflow-hidden mb-4">
+          <div class="border-b p-4 bg-gray-50 font-medium flex justify-between items-center">
+            <span>Multi-Factor Authentication (MFA) Setup</span>
+            <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">Required</span>
+          </div>
+          <div class="p-4">
+            <p class="mb-3">All employees must enable MFA for accessing company systems. Follow these steps:</p>
+            <ol class="list-decimal pl-6 space-y-2">
+              <li>Download the Authenticator app from your device's app store</li>
+              <li>Visit the <a href="#" class="text-blue-600 hover:underline">MFA enrollment portal</a></li>
+              <li>Follow the prompts to link your authenticator app</li>
+              <li>Save your backup codes in a secure location</li>
+            </ol>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="border-b p-4 bg-gray-50 font-medium flex justify-between items-center">
+            <span>Data Encryption Standards</span>
+            <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Policy</span>
+          </div>
+          <div class="p-4">
+            <p class="mb-3">All sensitive data must be encrypted according to these standards:</p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>Use AES-256 encryption for data at rest</li>
+              <li>TLS 1.2 or higher for data in transit</li>
+              <li>Company-approved encryption tools only</li>
+              <li>Monthly encryption key rotation required</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- User Guides -->
+      <section id="guides" class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4"><i class="fas fa-book-open mr-2 text-blue-600"></i> Software Guides</h2>
+        <p class="text-gray-600 mb-4">Step-by-step instructions for commonly used software and systems.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+          <div class="bg-white p-4 rounded-lg shadow flex items-start">
+            <div class="bg-blue-100 p-3 rounded-lg mr-3">
+              <i class="fas fa-desktop text-blue-600 text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">VPN Connection</h3>
+              <p class="text-sm text-gray-600">Secure remote access to company network</p>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow flex items-start">
+            <div class="bg-green-100 p-3 rounded-lg mr-3">
+              <i class="fas fa-envelope text-green-600 text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">Outlook Setup</h3>
+              <p class="text-sm text-gray-600">Email configuration guide</p>
+            </div>
+          </div>
+          
+          <div class="bg-white p-4 rounded-lg shadow flex items-start">
+            <div class="bg-purple-100 p-3 rounded-lg mr-3">
+              <i class="fas fa-video text-purple-600 text-xl"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold">Teams Guide</h3>
+              <p class="text-sm text-gray-600">Collaboration tools tutorial</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="border-b p-4 bg-gray-50 font-medium">
+            How to Connect to Company VPN
+          </div>
+          <div class="p-4">
+            <p class="mb-3">Follow these instructions to establish a secure VPN connection:</p>
+            <ol class="list-decimal pl-6 space-y-2 mb-4">
+              <li>Ensure you have the GlobalProtect client installed</li>
+              <li>Open the application and enter the portal address: <strong>vpn.nexustech.com</strong></li>
+              <li>Enter your company username and password</li>
+              <li>Approve the MFA prompt when received</li>
+              <li>Once connected, you can access internal resources</li>
+            </ol>
+            <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <i class="fas fa-exclamation-circle text-yellow-400"></i>
+                </div>
+                <div class="ml-3">
+                  <p class="text-sm text-yellow-700">
+                    <strong>Note:</strong> VPN access requires prior authorization. Contact IT if you receive connection errors.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Troubleshooting -->
+      <section id="troubleshooting" class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4"><i class="fas fa-tools mr-2 text-blue-600"></i> Troubleshooting</h2>
+        <p class="text-gray-600 mb-4">Solutions for common IT issues and problems.</p>
+        
+        <div class="space-y-4">
+          <details class="bg-white p-4 rounded-lg shadow group" open>
+            <summary class="cursor-pointer font-medium flex justify-between items-center">
+              <span>Wi-Fi Connection Issues</span>
+              <i class="fas fa-chevron-down transform group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="mt-4 text-gray-700">
+              <p class="mb-2">If you're experiencing Wi-Fi connectivity problems:</p>
+              <ol class="list-decimal pl-6 space-y-1">
+                <li>Ensure Wi-Fi is enabled on your device</li>
+                <li>Verify you're connected to "NexusTech-Guest" or "NexusTech-Secure"</li>
+                <li>Try forgetting the network and reconnecting</li>
+                <li>Restart your wireless adapter or entire device</li>
+                <li>If problems persist, contact IT support with your device MAC address</li>
+              </ol>
+            </div>
+          </details>
+          
+          <details class="bg-white p-4 rounded-lg shadow group">
+            <summary class="cursor-pointer font-medium flex justify-between items-center">
+              <span>Password Reset</span>
+              <i class="fas fa-chevron-down transform group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="mt-4 text-gray-700">
+              <p class="mb-2">To reset your password:</p>
+              <ol class="list-decimal pl-6 space-y-1">
+                <li>Visit the <a href="#" class="text-blue-600 hover:underline">password reset portal</a></li>
+                <li>Verify your identity with MFA</li>
+                <li>Follow prompts to create a new password</li>
+                <li>Ensure your new password meets complexity requirements:
+                  <ul class="list-disc pl-6 mt-1">
+                    <li>Minimum 12 characters</li>
+                    <li>At least one uppercase letter</li>
+                    <li>At least one number and special character</li>
+                    <li>Cannot be one of your previous 5 passwords</li>
+                  </ul>
+                </li>
+              </ol>
+            </div>
+          </details>
+          
+          <details class="bg-white p-4 rounded-lg shadow group">
+            <summary class="cursor-pointer font-medium flex justify-between items-center">
+              <span>Printer Not Responding</span>
+              <i class="fas fa-chevron-down transform group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <div class="mt-4 text-gray-700">
+              <p class="mb-2">If network printers are not responding:</p>
+              <ol class="list-decimal pl-6 space-y-1">
+                <li>Check that the printer is powered on and online</li>
+                <li>Verify you've selected the correct printer queue</li>
+                <li>Clear any print jobs stuck in the queue</li>
+                <li>Reinstall the printer driver if needed</li>
+                <li>For department printers, check paper and toner levels</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section id="faq" class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4"><i class="fas fa-question-circle mr-2 text-blue-600"></i> Frequently Asked Questions</h2>
+        
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <div class="border-b p-4 bg-gray-50 font-medium">
+            Common Questions
+          </div>
+          <div class="p-4 space-y-6">
+            <div>
+              <p class="font-medium text-blue-600 mb-1">Q: How do I request new software?</p>
+              <p class="text-gray-700">A: Submit a Software Request Form through the IT Service Catalog. All requests require manager approval and security review. Standard software typically takes 3-5 business days, while specialized applications may require additional review.</p>
+            </div>
+            
+            <div>
+              <p class="font-medium text-blue-600 mb-1">Q: Can I access company resources from personal devices?</p>
+              <p class="text-gray-700">A: Limited access is available through our secure web portals. For full access, personal devices must comply with our BYOD Security Policy, which requires installation of management profiles and security software. Corporate laptops are recommended for extended use.</p>
+            </div>
+            
+            <div>
+              <p class="font-medium text-blue-600 mb-1">Q: What should I do if I suspect a phishing email?</p>
+              <p class="text-gray-700">A: Do not click any links or attachments. Forward the email to phishing@nexustech.com and then delete it. If you accidentally clicked a link, immediately contact the IT Security team at x7890 for assistance.</p>
+            </div>
+            
+            <div>
+              <p class="font-medium text-blue-600 mb-1">Q: How often should I restart my computer?</p>
+              <p class="text-gray-700">A: We recommend restarting your computer at least once per week to install updates and maintain performance. Department updates are typically pushed on Tuesday evenings, so Wednesday morning logins may take slightly longer.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Support -->
+      <section id="contact" class="mb-8">
+        <h2 class="text-2xl font-semibold mb-4"><i class="fas fa-headset mr-2 text-blue-600"></i> Contact IT Support</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-white p-5 rounded-lg shadow">
+            <h3 class="font-semibold mb-3 text-lg">Support Channels</h3>
+            <ul class="space-y-3">
+              <li class="flex items-start">
+                <div class="bg-blue-100 p-2 rounded-lg mr-3">
+                  <i class="fas fa-ticket-alt text-blue-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium">Help Desk Ticket</p>
+                  <p class="text-sm text-gray-600">Submit through ServicePortal</p>
+                </div>
+              </li>
+              
+              <li class="flex items-start">
+                <div class="bg-green-100 p-2 rounded-lg mr-3">
+                  <i class="fas fa-phone text-green-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium">Phone Support</p>
+                  <p class="text-sm text-gray-600">x4357 (HELP) | Mon-Fri 7AM-7PM</p>
+                </div>
+              </li>
+              
+              <li class="flex items-start">
+                <div class="bg-purple-100 p-2 rounded-lg mr-3">
+                  <i class="fas fa-comments text-purple-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium">Live Chat</p>
+                  <p class="text-sm text-gray-600">Available in ServicePortal</p>
+                </div>
+              </li>
+              
+              <li class="flex items-start">
+                <div class="bg-red-100 p-2 rounded-lg mr-3">
+                  <i class="fas fa-exclamation-triangle text-red-600"></i>
+                </div>
+                <div>
+                  <p class="font-medium">Emergency Line</p>
+                  <p class="text-sm text-gray-600">x7890 | 24/7 for critical issues</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="bg-white p-5 rounded-lg shadow">
+            <h3 class="font-semibold mb-3 text-lg">Submit a Ticket</h3>
+            <form class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Issue Type</label>
+                <select class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500">
+                  <option>Select an issue type</option>
+                  <option>Hardware Problem</option>
+                  <option>Software Request</option>
+                  <option>Network Issue</option>
+                  <option>Access Request</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                <textarea rows="3" class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500" placeholder="Please describe your issue in detail..."></textarea>
+              </div>
+              
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Urgency</label>
+                <div class="flex space-x-4">
+                  <label class="inline-flex items-center">
+                    <input type="radio" name="urgency" class="focus:ring-blue-500">
+                    <span class="ml-2">Low</span>
+                  </label>
+                  <label class="inline-flex items-center">
+                    <input type="radio" name="urgency" checked class="focus:ring-blue-500">
+                    <span class="ml-2">Medium</span>
+                  </label>
+                  <label class="inline-flex items-center">
+                    <input type="radio" name="urgency" class="focus:ring-blue-500">
+                    <span class="ml-2">High</span>
+                  </label>
+                </div>
+              </div>
+              
+              <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 w-full">
+                Submit Ticket
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="bg-gray-800 text-white p-6 text-sm">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="font-semibold mb-3">NexusTech IT Department</h3>
+          <p>Providing technology solutions for over 15 years</p>
+        </div>
+        
+        <div>
+          <h3 class="font-semibold mb-3">Contact</h3>
+          <p>Email: it-support@nexustech.com</p>
+          <p>Phone: x4357 (HELP)</p>
+          <p>Building C, 3rd Floor</p>
+        </div>
+        
+        <div>
+          <h3 class="font-semibold mb-3">Hours</h3>
+          <p>Monday-Friday: 7:00 AM - 7:00 PM</p>
+          <p>Weekends: 9:00 AM - 5:00 PM</p>
+          <p>Emergency: 24/7 via emergency line</p>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-6 pt-6 text-center">
+        <p>© 2023 NexusTech Industries. All rights reserved. | Document ID: ITDOC-2.1.4-1023</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
